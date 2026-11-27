@@ -1,16 +1,16 @@
 class SingBox < Formula
   desc "Universal proxy platform (latest prerelease)"
   homepage "https://sing-box.sagernet.org"
-  version "1.15.0-alpha.13"
+  version "1.15.0-alpha.14"
   license "GPL-3.0-or-later"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.13/sing-box-1.15.0-alpha.13-darwin-arm64.tar.gz"
-      sha256 "fb8d4353e45c985d793b04ccaf2960860128de2c82aa5a00012ce012ab01fc4e"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-darwin-arm64.tar.gz"
+      sha256 "04924569d0a45d1efa86cebc76602d6f339093cac72fef47e57f7e5ecf1d2c99"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.13/sing-box-1.15.0-alpha.13-darwin-amd64.tar.gz"
-      sha256 "dbe7a72e29654aedd34bf7ea38c8882baa9179b1031df97f9decccc255a360e2"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-darwin-amd64.tar.gz"
+      sha256 "a4e8d2cc43071a04f910851d89b5fd0e13fdc16b64007ba3bab9449d3b8c4993"
     end
 
     resource "sing-box-service" do
@@ -23,11 +23,11 @@ class SingBox < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.13/sing-box-1.15.0-alpha.13-linux-arm64.tar.gz"
-      sha256 "6347b1405ec7e1b02fbed77f3b9ae12ba494cc3eb9f47c4adb6877c807a64bf5"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-linux-arm64.tar.gz"
+      sha256 "517c99b7100852854998f42fc5ec54c5b6f967368572c5d6e24136234c0d7dd0"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.13/sing-box-1.15.0-alpha.13-linux-amd64.tar.gz"
-      sha256 "bfc39f643a5ecc1b702c5723ff662e61dde813f12b3af0d0cfce4f629ff74047"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-linux-amd64.tar.gz"
+      sha256 "db1e1982244a71af478d59c3194de4447c630c54f6a1308df3f5ba7b5b04b6c8"
     end
   end
 
