@@ -1,16 +1,16 @@
 class SingBox < Formula
   desc "Universal proxy platform (latest prerelease)"
   homepage "https://sing-box.sagernet.org"
-  version "1.15.0-alpha.14"
+  version "1.15.0-alpha.15"
   license "GPL-3.0-or-later"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-darwin-arm64.tar.gz"
-      sha256 "04924569d0a45d1efa86cebc76602d6f339093cac72fef47e57f7e5ecf1d2c99"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.15/sing-box-1.15.0-alpha.15-darwin-arm64.tar.gz"
+      sha256 "0bc643c6ffab6089ece7e157cbb192e14b5c12c18ed42c3f4175c4c4e99e6e26"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-darwin-amd64.tar.gz"
-      sha256 "a4e8d2cc43071a04f910851d89b5fd0e13fdc16b64007ba3bab9449d3b8c4993"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.15/sing-box-1.15.0-alpha.15-darwin-amd64.tar.gz"
+      sha256 "f92ee7cb8e22d3da2e50a90c3f76782566ecaf3ec71ae725f2f2dc5442d52b6e"
     end
 
     resource "sing-box-service" do
@@ -23,11 +23,11 @@ class SingBox < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-linux-arm64.tar.gz"
-      sha256 "517c99b7100852854998f42fc5ec54c5b6f967368572c5d6e24136234c0d7dd0"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.15/sing-box-1.15.0-alpha.15-linux-arm64.tar.gz"
+      sha256 "fc2492646b9829ea7459e8b7cabd51015e8b0782f965c13ec7433c8dcddf56ca"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.14/sing-box-1.15.0-alpha.14-linux-amd64.tar.gz"
-      sha256 "db1e1982244a71af478d59c3194de4447c630c54f6a1308df3f5ba7b5b04b6c8"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.15/sing-box-1.15.0-alpha.15-linux-amd64.tar.gz"
+      sha256 "bd190adf2d1c3a3a77a1e4859bbda7768149ff4dadc2ce6c0c7d2b474d955fbf"
     end
   end
 
