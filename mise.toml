@@ -1,0 +1,6 @@
+[skills.hk-configure]
+source = "github:jdx/hk"
+ref = "main"
+
+[tools]
+hk = "latest"
