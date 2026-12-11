@@ -1,26 +1,26 @@
 class SingBox < Formula
   desc "Universal proxy platform (latest prerelease)"
   homepage "https://sing-box.sagernet.org"
-  version "1.15.0-alpha.17"
+  version "1.15.0-alpha.18"
   license "GPL-3.0-or-later"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.17/sing-box-1.15.0-alpha.17-darwin-arm64.tar.gz"
-      sha256 "9f34e350b2eb453b4f13381640b73e2940c3405a0da7b9cd25d6c224cbc8a690"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.18/sing-box-1.15.0-alpha.18-darwin-arm64.tar.gz"
+      sha256 "85b344a203c5d720ee1fbf3069285d380ee1bd19c42f4a0cebca0657560eaf8d"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.17/sing-box-1.15.0-alpha.17-darwin-amd64.tar.gz"
-      sha256 "ba3f052fb5b3c5cb0a0b283ce427e9debe842480ec3ef62e8633fdbc217e238b"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.18/sing-box-1.15.0-alpha.18-darwin-amd64.tar.gz"
+      sha256 "d3fc0eb72f1c137c0d9cdb525bd74be24ce6ea41f232884e149669e965e4c009"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.17/sing-box-1.15.0-alpha.17-linux-arm64.tar.gz"
-      sha256 "974c5535153c4d590ab093189a00a6928459cd48f1c1bebaee774f93885af883"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.18/sing-box-1.15.0-alpha.18-linux-arm64.tar.gz"
+      sha256 "8f800eebca18a117fc439e94b5be067edb111e210b882abd182ecf7ed2078c06"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.17/sing-box-1.15.0-alpha.17-linux-amd64.tar.gz"
-      sha256 "dfe082f0966eb185aa96c6a1ad4810a16d58483597c1bc80f181d47a6b019061"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-alpha.18/sing-box-1.15.0-alpha.18-linux-amd64.tar.gz"
+      sha256 "d105eb9ecfb32bd08ede405a83519e9665420fda1c3791ac2cbead2ad7f93441"
     end
   end
 
