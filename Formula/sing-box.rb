@@ -37,32 +37,49 @@ class SingBox < Formula
       config_dir=$(mktemp -d) || exit 1
       trap 'rm -f "$config_dir/config.json"; rmdir "$config_dir"' EXIT
       "$1" merge "$config_dir/config.json" "${@:3}" || exit 1
-      dns_addresses=$(/usr/bin/ruby -E UTF-8:UTF-8 -rjson -ripaddr -e '
-        # sing-box merge normalizes JSON but preserves comments.
-        json = STDIN.read.gsub(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*.*?\*\//m) do |token|
-          token.start_with?("\"") ? token : ""
-        end
-        config = JSON.parse(json)
-        addresses = Array(config["inbounds"]).flat_map do |inbound|
-          next [] unless inbound["type"] == "tun"
+      dns_addresses=$(/usr/bin/python3 -I -c '
+      import ipaddress
+      import json
+      import re
+      import sys
 
-          dns_mode = inbound["dns_mode"] || (inbound["auto_route"] ? "hijack" : "disabled")
-          next [] if dns_mode == "disabled"
+      # sing-box merge normalizes JSON but preserves comments.
+      text = sys.stdin.buffer.read().decode("utf-8")
+      text = re.sub(
+          r"\"(?:\\.|[^\"\\])*\"|//[^\n]*|/\*.*?\*/",
+          lambda token: token.group() if token.group().startswith("\"") else "",
+          text,
+          flags=re.DOTALL,
+      )
+      config = json.loads(text)
 
-          dns = Array(inbound["dns_address"])
-          if dns.empty?
-            # Strip the prefix before parsing to preserve the host address.
-            first = {}
-            Array(inbound["address"]).each do |prefix|
-              ip = IPAddr.new(prefix.split("/", 2).first)
-              first[ip.family] ||= ip
-            end
-            dns = first.values.map { |ip| ip.succ.to_s }
-          end
-          abort "No DNS address found for TUN inbound #{inbound["tag"].inspect}" if dns.empty?
-          dns.map { |address| IPAddr.new(address).to_s }
-        end
-        puts addresses.uniq
+      addresses = []
+      for inbound in config.get("inbounds") or []:
+          if inbound.get("type") != "tun":
+              continue
+
+          dns_mode = inbound.get("dns_mode") or ("hijack" if inbound.get("auto_route") else "disabled")
+          if dns_mode == "disabled":
+              continue
+
+          dns = inbound.get("dns_address") or []
+          if isinstance(dns, str):
+              dns = [dns]
+          if not dns:
+              # Derive the next address after the first one of each family.
+              first = {}
+              prefixes = inbound.get("address") or []
+              if isinstance(prefixes, str):
+                  prefixes = [prefixes]
+              for prefix in prefixes:
+                  ip = ipaddress.ip_address(prefix.split("/", 2)[0])
+                  first.setdefault(ip.version, ip)
+              dns = [ip + 1 for ip in first.values()]
+          if not dns:
+              sys.exit("No DNS address found for TUN inbound {!r}".format(inbound.get("tag")))
+          addresses += [ipaddress.ip_address(address) for address in dns]
+
+      print("\n".join(str(ip) for ip in dict.fromkeys(addresses)))
       ' < "$config_dir/config.json") || exit 1
       rm -f "$config_dir/config.json"
       rmdir "$config_dir"
