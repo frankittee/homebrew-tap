@@ -5,21 +5,21 @@ class Mihomo < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-darwin-arm64-v1.19.35.gz"
-      sha256 "82964a173f0c8741e22cf361dd9b78da1e8840c02ec0a1af6b5aa849a684aed7"
+      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-darwin-arm64-v1.19.36.gz"
+      sha256 "49ef7ee8877093f645c1c3b233af7846411591fca2c02c95e9626ae558536acb"
     else
-      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-darwin-amd64-v1-v1.19.35.gz"
-      sha256 "567882f7d0d037947046a572c5c89e647f9e1fb4d66274f6ecb3d31e880acc4d"
+      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-darwin-amd64-v1-v1.19.36.gz"
+      sha256 "727873a0c8d978bee015dfd2c14d89dac65b8b8e64b4e9af269566d50800d527"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-arm64-v1.19.35.gz"
-      sha256 "c905e5b269be631c0b0335ea23e26693d168f01ffc6bedcd818f6e7fa86fcf94"
+      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-arm64-v1.19.36.gz"
+      sha256 "8ded8c0519e8c10cecdc0e41f1317e798c47947f7337c91a562600ab3ce60925"
     else
-      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-v1-v1.19.35.gz"
-      sha256 "9380a643f794c115f4ac25ee6a78267e88992290222dea2b3e3523ae5e622ccb"
+      url "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-v1-v1.19.36.gz"
+      sha256 "5777e4707c64d3b49767509e052783345353d676df04652c50ac4795526f2f0d"
     end
   end
 
