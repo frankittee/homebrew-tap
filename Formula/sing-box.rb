@@ -1,26 +1,26 @@
 class SingBox < Formula
   desc "Universal proxy platform (latest prerelease)"
   homepage "https://sing-box.sagernet.org"
-  version "1.15.0-beta.7"
+  version "1.15.0-beta.8"
   license "GPL-3.0-or-later"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.7/sing-box-1.15.0-beta.7-darwin-arm64.tar.gz"
-      sha256 "7543acaecf97ecfac1b8bb17f890a8c9a8b3b1ff4a12f55fc5b5390e775e7333"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.8/sing-box-1.15.0-beta.8-darwin-arm64.tar.gz"
+      sha256 "c516deabe8f77a2ba4cbbe99b00635045ab4e5cd7c86f1dafaa3b51f988d98dd"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.7/sing-box-1.15.0-beta.7-darwin-amd64.tar.gz"
-      sha256 "1ec93307f4f9b032c61aff0699f3ba97b55b6a2a62f18adb89f33763cc089434"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.8/sing-box-1.15.0-beta.8-darwin-amd64.tar.gz"
+      sha256 "ae041ab1f3b51750c0df45a1c96612bf0c34e99d7759e4e23d10282dbafa6e6e"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.7/sing-box-1.15.0-beta.7-linux-arm64.tar.gz"
-      sha256 "689f1f55768915f2ae0637116617a7bfa1936093c8ab4d44e5aa36362dbfe4dc"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.8/sing-box-1.15.0-beta.8-linux-arm64.tar.gz"
+      sha256 "49f9a5da816daea64e8f82e635ef324d459c36c1e086f9083d97e82bcb5a2548"
     else
-      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.7/sing-box-1.15.0-beta.7-linux-amd64.tar.gz"
-      sha256 "31cc4599ec26bf4db8b8f71da607dbf7b9ac14de01f1e48086783802f75e6033"
+      url "https://github.com/SagerNet/sing-box/releases/download/v1.15.0-beta.8/sing-box-1.15.0-beta.8-linux-amd64.tar.gz"
+      sha256 "565c84e44c24af3e4f6c8c6cf8cf747e035ba15b1e99048042e24556a3e27eb7"
     end
   end
 
